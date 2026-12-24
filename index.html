@@ -52,11 +52,13 @@
           <!-- Şişe 1 (Sol Üst): Ay Işığı Gülüşü -->
           <div class="bottle-float pos-tl" data-id="moon" data-color="#c084fc" data-color2="#e9d5ff" data-whisper="Ay ışığı gibi parladı… kazan bunu sevdi.">
             <svg class="bottle-svg" viewBox="0 0 70 86" aria-hidden="true">
-              <rect x="28" y="6" width="14" height="9" rx="2" fill="#5e3a73" stroke="#e9d5ff" stroke-width="1.2"/>
+              <rect class="bottle-cork" x="28" y="6" width="14" height="9" rx="2" fill="#5e3a73" stroke="#e9d5ff" stroke-width="1.2"/>
               <path d="M26 15 L44 15 L42 25 L28 25 Z" fill="#1e1029" stroke="#c084fc" stroke-width="1.4"/>
               <path d="M40 26 C22 28 14 44 18 62 C22 76 38 82 52 74 C40 72 34 62 34 50 C34 39 40 31 48 28 C45 26.5 42.5 26 40 26 Z" fill="#251335" stroke="#c084fc" stroke-width="2"/>
-              <path d="M22 52 C22 66 34 75 47 72 C37 69 32 60 32 50 Z" fill="#c084fc"/>
-              <circle cx="27" cy="60" r="2.2" fill="#fff" opacity="0.85"/>
+              <g class="bottle-liquid">
+                <path d="M22 52 C22 66 34 75 47 72 C37 69 32 60 32 50 Z" fill="#c084fc"/>
+                <circle cx="27" cy="60" r="2.2" fill="#fff" opacity="0.85"/>
+              </g>
             </svg>
             <span class="bottle-tag">Ay Işığı Gülüşü</span>
           </div>
@@ -64,11 +66,13 @@
           <!-- Şişe 2 (Sağ Üst): Vampir Kalbi Özü -->
           <div class="bottle-float pos-tr" data-id="heart" data-color="#ff1483" data-color2="#ff85c8" data-whisper="Elektrik pembesi fokurduyor… kalp atışı hızlandı.">
             <svg class="bottle-svg" viewBox="0 0 70 86" aria-hidden="true">
-              <rect x="28" y="6" width="14" height="9" rx="2" fill="#6b1d45" stroke="#ffb3da" stroke-width="1.2"/>
+              <rect class="bottle-cork" x="28" y="6" width="14" height="9" rx="2" fill="#6b1d45" stroke="#ffb3da" stroke-width="1.2"/>
               <path d="M27 15 L43 15 L41 25 L29 25 Z" fill="#1e0c18" stroke="#ff4da6" stroke-width="1.4"/>
               <path d="M35 78 C35 78 11 61 11 43 C11 32 19 26 27 26 C31 26 34 28 35 31 C36 28 39 26 43 26 C51 26 59 32 59 43 C59 61 35 78 35 78 Z" fill="#220b19" stroke="#ff1483" stroke-width="2"/>
-              <path d="M35 74 C35 74 15 59 15 46 L55 46 C55 59 35 74 35 74 Z" fill="#ff1483"/>
-              <circle cx="26" cy="54" r="2.5" fill="#ffd6ec" opacity="0.85"/>
+              <g class="bottle-liquid">
+                <path d="M35 74 C35 74 15 59 15 46 L55 46 C55 59 35 74 35 74 Z" fill="#ff1483"/>
+                <circle cx="26" cy="54" r="2.5" fill="#ffd6ec" opacity="0.85"/>
+              </g>
             </svg>
             <span class="bottle-tag">Vampir Kalbi Özü</span>
           </div>
@@ -78,13 +82,15 @@
             <svg class="bottle-svg" viewBox="0 0 70 86" aria-hidden="true">
               <path d="M16 42 Q4 32 3 46 Q9 47 11 54 Q16 50 20 52" fill="#2a1235" stroke="#ff4da6" stroke-width="1.4"/>
               <path d="M54 42 Q66 32 67 46 Q61 47 59 54 Q54 50 50 52" fill="#2a1235" stroke="#ff4da6" stroke-width="1.4"/>
-              <rect x="28" y="7" width="14" height="9" rx="2" fill="#4f1c42" stroke="#ff99cc" stroke-width="1.2"/>
+              <rect class="bottle-cork" x="28" y="7" width="14" height="9" rx="2" fill="#4f1c42" stroke="#ff99cc" stroke-width="1.2"/>
               <path d="M27 16 L43 16 L42 26 L28 26 Z" fill="#180a1f" stroke="#ff4da6" stroke-width="1.4"/>
               <polygon points="28,26 42,26 52,46 47,76 23,76 18,46" fill="#1a0b22" stroke="#ff4da6" stroke-width="2"/>
-              <polygon points="21,50 49,50 45,73 25,73" fill="#ff4da6"/>
-              <circle cx="32" cy="60" r="1.8" fill="#fff"/>
-              <circle cx="40" cy="66" r="1.5" fill="#ffd6ec"/>
-              <circle cx="36" cy="55" r="1.4" fill="#fff"/>
+              <g class="bottle-liquid">
+                <polygon points="21,50 49,50 45,73 25,73" fill="#ff4da6"/>
+                <circle cx="32" cy="60" r="1.8" fill="#fff"/>
+                <circle cx="40" cy="66" r="1.5" fill="#ffd6ec"/>
+                <circle cx="36" cy="55" r="1.4" fill="#fff"/>
+              </g>
             </svg>
             <span class="bottle-tag">Yasak Sürpriz Tozu</span>
           </div>
@@ -99,9 +105,11 @@
                   <stop offset="100%" stop-color="#e879f9"/>
                 </linearGradient>
               </defs>
-              <rect x="29" y="6" width="12" height="9" rx="2" fill="#2d3b5e" stroke="#bae6fd" stroke-width="1.2"/>
+              <rect class="bottle-cork" x="29" y="6" width="12" height="9" rx="2" fill="#2d3b5e" stroke="#bae6fd" stroke-width="1.2"/>
               <path d="M35 17 C35 17 15 44 15 58 C15 70 24 78 35 78 C46 78 55 70 55 58 C55 44 35 17 35 17 Z" fill="#101829" stroke="#7dd3fc" stroke-width="2"/>
-              <path d="M18 54 C18 67 25 75 35 75 C45 75 52 67 52 54 Z" fill="url(#tearFill)"/>
+              <g class="bottle-liquid">
+                <path d="M18 54 C18 67 25 75 35 75 C45 75 52 67 52 54 Z" fill="url(#tearFill)"/>
+              </g>
               <path d="M24 52 Q26 44 31 35" stroke="rgba(255,255,255,0.55)" stroke-width="2" stroke-linecap="round" fill="none"/>
             </svg>
             <span class="bottle-tag">Mutluluğun Gözyaşı</span>
@@ -265,6 +273,8 @@
 
             <!-- Parlayan İksir Yüzeyi -->
             <ellipse id="brew-surface" cx="150" cy="88" rx="72" ry="15" fill="url(#brewFill)" filter="url(#glowPink)" opacity="0.96"/>
+            <!-- Sıvı Düşünce Genişleyen Yüzey Dalgası -->
+            <ellipse id="brew-ripple" cx="150" cy="88" rx="14" ry="4" fill="none" stroke="#ffffff" stroke-width="2.6" opacity="0"/>
 
             <!-- Dönen İksir Girdabı (Gerçek 3D perspektif düzlemi + elips kırpma) -->
             <g clip-path="url(#brewClip)">
@@ -320,51 +330,60 @@
     <div class="sealed-coffin" id="sealed-coffin">
       <div class="coffin-shell closed">
         <div class="coffin-inner-closed">
-          <p class="seal-eyebrow">İKSİR TAMAMLANDI</p>
-          <h2 class="seal-title">Sana Bir Mektup Çıktı</h2>
-          <p class="seal-sub">Açmak için balmumu mührüne dokun</p>
+          <!-- İki Kanatlı 3D Tabut Kapağı -->
+          <div class="coffin-doors" aria-hidden="true">
+            <div class="coffin-door coffin-door-left"></div>
+            <div class="coffin-door coffin-door-right"></div>
+            <div class="coffin-inner-glow"></div>
+          </div>
 
-          <button class="wax-seal-btn" id="wax-seal-btn" type="button" aria-label="Mührü Kır">
-            <svg class="wax-svg" viewBox="0 0 110 110" aria-hidden="true">
-              <defs>
-                <radialGradient id="waxGrad" cx="35%" cy="30%" r="70%">
-                  <stop offset="0%" stop-color="#ff66b5"/>
-                  <stop offset="55%" stop-color="#ff1483"/>
-                  <stop offset="100%" stop-color="#8a0949"/>
-                </radialGradient>
-                <clipPath id="waxHalfLeft">
-                  <polygon points="0,0 56,0 51,32 59,54 50,78 56,110 0,110"/>
-                </clipPath>
-                <clipPath id="waxHalfRight">
-                  <polygon points="56,0 110,0 110,110 56,110 50,78 59,54 51,32"/>
-                </clipPath>
-              </defs>
+          <div class="coffin-closed-content">
+            <p class="seal-eyebrow">İKSİR TAMAMLANDI</p>
+            <h2 class="seal-title">Sana Bir Mektup Çıktı</h2>
+            <p class="seal-sub">Açmak için balmumu mührüne dokun</p>
 
-              <!-- Sol Mühür Parçası -->
-              <g class="wax-half wax-half-left" clip-path="url(#waxHalfLeft)">
-                <path d="M55 6 C68 5 79 11 89 18 C98 26 104 39 103 53 C104 68 97 82 86 91 C76 100 62 104 49 103 C34 103 21 96 14 84 C6 72 5 56 8 42 C11 28 21 16 34 11 C41 8 48 6 55 6 Z"
-                      fill="url(#waxGrad)" stroke="#ffb3da" stroke-width="2"/>
-                <circle cx="55" cy="55" r="34" fill="none" stroke="rgba(255,255,255,0.32)" stroke-width="1.5" stroke-dasharray="4 3"/>
-                <path d="M55 71 C55 71 37 59 37 48 C37 42 42 38 47 38 C51 38 54 40 55 43 C56 40 59 38 63 38 C68 38 73 42 73 48 C73 59 55 71 55 71 Z"
-                      fill="#1a0411" stroke="#ffd6ec" stroke-width="1.5"/>
-                <path d="M55 37 L45 31 L47 41 Z M55 37 L65 31 L63 41 Z" fill="#ffd6ec"/>
-              </g>
+            <button class="wax-seal-btn" id="wax-seal-btn" type="button" aria-label="Mührü Kır">
+              <svg class="wax-svg" viewBox="0 0 110 110" aria-hidden="true">
+                <defs>
+                  <radialGradient id="waxGrad" cx="35%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#ff66b5"/>
+                    <stop offset="55%" stop-color="#ff1483"/>
+                    <stop offset="100%" stop-color="#8a0949"/>
+                  </radialGradient>
+                  <clipPath id="waxHalfLeft">
+                    <polygon points="0,0 56,0 51,32 59,54 50,78 56,110 0,110"/>
+                  </clipPath>
+                  <clipPath id="waxHalfRight">
+                    <polygon points="56,0 110,0 110,110 56,110 50,78 59,54 51,32"/>
+                  </clipPath>
+                </defs>
 
-              <!-- Sağ Mühür Parçası -->
-              <g class="wax-half wax-half-right" clip-path="url(#waxHalfRight)">
-                <path d="M55 6 C68 5 79 11 89 18 C98 26 104 39 103 53 C104 68 97 82 86 91 C76 100 62 104 49 103 C34 103 21 96 14 84 C6 72 5 56 8 42 C11 28 21 16 34 11 C41 8 48 6 55 6 Z"
-                      fill="url(#waxGrad)" stroke="#ffb3da" stroke-width="2"/>
-                <circle cx="55" cy="55" r="34" fill="none" stroke="rgba(255,255,255,0.32)" stroke-width="1.5" stroke-dasharray="4 3"/>
-                <path d="M55 71 C55 71 37 59 37 48 C37 42 42 38 47 38 C51 38 54 40 55 43 C56 40 59 38 63 38 C68 38 73 42 73 48 C73 59 55 71 55 71 Z"
-                      fill="#1a0411" stroke="#ffd6ec" stroke-width="1.5"/>
-                <path d="M55 37 L45 31 L47 41 Z M55 37 L65 31 L63 41 Z" fill="#ffd6ec"/>
-              </g>
+                <!-- Sol Mühür Parçası -->
+                <g class="wax-half wax-half-left" clip-path="url(#waxHalfLeft)">
+                  <path d="M55 6 C68 5 79 11 89 18 C98 26 104 39 103 53 C104 68 97 82 86 91 C76 100 62 104 49 103 C34 103 21 96 14 84 C6 72 5 56 8 42 C11 28 21 16 34 11 C41 8 48 6 55 6 Z"
+                        fill="url(#waxGrad)" stroke="#ffb3da" stroke-width="2"/>
+                  <circle cx="55" cy="55" r="34" fill="none" stroke="rgba(255,255,255,0.32)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <path d="M55 71 C55 71 37 59 37 48 C37 42 42 38 47 38 C51 38 54 40 55 43 C56 40 59 38 63 38 C68 38 73 42 73 48 C73 59 55 71 55 71 Z"
+                        fill="#1a0411" stroke="#ffd6ec" stroke-width="1.5"/>
+                  <path d="M55 37 L45 31 L47 41 Z M55 37 L65 31 L63 41 Z" fill="#ffd6ec"/>
+                </g>
 
-              <!-- Parlayan Kırılma Çatlağı -->
-              <path class="wax-crack-line" d="M56 6 L51 32 L59 54 L50 78 L56 104" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span class="seal-cta">MÜHRÜ KIR</span>
-          </button>
+                <!-- Sağ Mühür Parçası -->
+                <g class="wax-half wax-half-right" clip-path="url(#waxHalfRight)">
+                  <path d="M55 6 C68 5 79 11 89 18 C98 26 104 39 103 53 C104 68 97 82 86 91 C76 100 62 104 49 103 C34 103 21 96 14 84 C6 72 5 56 8 42 C11 28 21 16 34 11 C41 8 48 6 55 6 Z"
+                        fill="url(#waxGrad)" stroke="#ffb3da" stroke-width="2"/>
+                  <circle cx="55" cy="55" r="34" fill="none" stroke="rgba(255,255,255,0.32)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <path d="M55 71 C55 71 37 59 37 48 C37 42 42 38 47 38 C51 38 54 40 55 43 C56 40 59 38 63 38 C68 38 73 42 73 48 C73 59 55 71 55 71 Z"
+                        fill="#1a0411" stroke="#ffd6ec" stroke-width="1.5"/>
+                  <path d="M55 37 L45 31 L47 41 Z M55 37 L65 31 L63 41 Z" fill="#ffd6ec"/>
+                </g>
+
+                <!-- Parlayan Kırılma Çatlağı -->
+                <path class="wax-crack-line" d="M56 6 L51 32 L59 54 L50 78 L56 104" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="seal-cta">MÜHRÜ KIR</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -372,6 +391,22 @@
     <article class="opened-coffin hidden" id="opened-coffin">
       <div class="coffin-shell open">
         <div class="coffin-inner-open">
+          <!-- Gotik Köşe Filigran Süsleri -->
+          <svg class="filigree filigree-tl" viewBox="0 0 60 60" aria-hidden="true">
+            <path d="M6 48 Q8 14 48 8 M6 32 Q12 16 32 8 M16 16 L24 24" stroke="rgba(255,123,194,0.38)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+            <circle cx="14" cy="14" r="2.2" fill="#ff7bc2" opacity="0.65"/>
+          </svg>
+          <svg class="filigree filigree-tr" viewBox="0 0 60 60" aria-hidden="true">
+            <path d="M6 48 Q8 14 48 8 M6 32 Q12 16 32 8 M16 16 L24 24" stroke="rgba(255,123,194,0.38)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+            <circle cx="14" cy="14" r="2.2" fill="#ff7bc2" opacity="0.65"/>
+          </svg>
+          <svg class="filigree filigree-bl" viewBox="0 0 60 60" aria-hidden="true">
+            <path d="M6 48 Q8 14 48 8 M6 32 Q12 16 32 8 M16 16 L24 24" stroke="rgba(255,123,194,0.32)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          </svg>
+          <svg class="filigree filigree-br" viewBox="0 0 60 60" aria-hidden="true">
+            <path d="M6 48 Q8 14 48 8 M6 32 Q12 16 32 8 M16 16 L24 24" stroke="rgba(255,123,194,0.32)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          </svg>
+
           <svg class="crest-svg" viewBox="0 0 120 32" aria-hidden="true">
             <line x1="6" y1="16" x2="38" y2="16" stroke="rgba(255,123,194,0.45)" stroke-width="1"/>
             <path d="M60 10 Q52 4 44 9 Q50 14 48 21 Q54 17 60 22 Q66 17 72 21 Q70 14 76 9 Q68 4 60 10 Z" fill="#ff1483"/>
@@ -382,29 +417,34 @@
           <h2 class="letter-title">Tanrıçammm…</h2>
 
           <div class="letter-body">
-            <p class="reveal-p" style="--d: 0.12s">
+            <p class="reveal-p" style="--d: 0.22s">
               Senin için değerli olan, hep istediğin, seni çocuklar gibi mutlu edecek o şeyi düşündüm durdum.
               Aslında fazla düşünmeme de gerek yokmuş, cevap zaten gözümün önündeymiş.
               Artık sürekli oynayıp beni hatırlayabilirsin.
             </p>
 
-            <p class="reveal-p" style="--d: 0.42s">
+            <p class="reveal-p" style="--d: 0.78s">
               İşte sana Monster High aldırmamamın, konuşurken sürekli <em>“pişman olursun”</em> dememin yegâne sebebi bu —
-              <strong>çünkü ben aldım :D</strong> İlk oyuncağını ben aldım hehe.
+              <strong class="punchline" id="punchline">çünkü ben aldım :D</strong> İlk oyuncağını ben aldım hehe.
             </p>
 
-            <p class="reveal-p" style="--d: 0.72s">
+            <p class="reveal-p" style="--d: 1.34s">
               Elimden gelse tüm dükkanı alırdım sana, yeter ki sen gülümse aşkım.
               Elimde her şeyi mükemmel yapabilecek bir sihirli değneğim yok ama
               kısa süre de olsa seni mutlu edebilecek bir kazanım var.
             </p>
 
-            <p class="letter-sign reveal-p" style="--d: 1.02s">
-              Seni çok seviyorum aşkımmm.
-            </p>
+            <div class="letter-sign-row reveal-p" style="--d: 1.88s">
+              <p class="letter-sign">Seni çok seviyorum aşkımmm.</p>
+              <button class="love-heart-btn" id="love-heart-btn" type="button" aria-label="Kalp Gönder" title="Dokun">
+                <svg viewBox="0 0 32 28" width="22" height="20" aria-hidden="true">
+                  <path d="M16 25 C16 25 3 16 3 9 C3 5 6.5 2 10.5 2 C13 2 15 3.5 16 5.5 C17 3.5 19 2 21.5 2 C25.5 2 29 5 29 9 C29 16 16 25 16 25 Z" fill="#ff1483" stroke="#ffd6ec" stroke-width="1.5"/>
+                </svg>
+              </button>
+            </div>
           </div>
 
-          <button class="replay-btn reveal-p" id="replay-btn" type="button" style="--d: 1.25s">
+          <button class="replay-btn reveal-p" id="replay-btn" type="button" style="--d: 2.15s">
             Kazanı Tekrar Kaynat
           </button>
         </div>

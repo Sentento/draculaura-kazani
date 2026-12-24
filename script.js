@@ -27,6 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const brewC2 = document.getElementById('brew-c2');
   const brewC3 = document.getElementById('brew-c3');
   const brewVortex = document.getElementById('brew-vortex');
+  const brewRipple = document.getElementById('brew-ripple');
   const pourStream = document.getElementById('pour-stream');
   const pourPath = document.getElementById('pour-path');
   const pourCore = document.getElementById('pour-core');
@@ -52,6 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const sealedCoffin = document.getElementById('sealed-coffin');
   const waxSealBtn = document.getElementById('wax-seal-btn');
   const openedCoffin = document.getElementById('opened-coffin');
+  const loveHeartBtn = document.getElementById('love-heart-btn');
   const replayBtn = document.getElementById('replay-btn');
 
   const soundBtn = document.getElementById('sound-btn');
@@ -123,6 +125,22 @@ document.addEventListener('DOMContentLoaded', () => {
   function sfxClink() {
     playTone(1380, 0.14, 0.04, 'triangle');
     setTimeout(() => playTone(1860, 0.12, 0.025, 'sine'), 45);
+  }
+
+  function sfxCorkPop() {
+    if (!soundEnabled || !audioCtx) return;
+    const t = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(220, t);
+    osc.frequency.exponentialRampToValueAtTime(680, t + 0.065);
+    g.gain.setValueAtTime(0.09, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
+    osc.connect(g);
+    g.connect(audioCtx.destination);
+    osc.start(t);
+    osc.stop(t + 0.09);
   }
 
   function sfxPourAndGulp(step) {
@@ -198,12 +216,14 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ============================================
-     ARKA PLAN CANVAS: KURDELELİ KAFATASI + KANATLI KALP
+     ARKA PLAN CANVAS: DENGELİ ŞERİTLİ DAĞILIM + PARILTI TOZLARI
      ============================================ */
   let bgItems = [];
+  let bgDust = [];
   let darkEyes = [];
   let bgW = window.innerWidth;
   let bgH = window.innerHeight;
+  const BG_COLS = 5;
 
   function resizeBg() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -216,23 +236,38 @@ document.addEventListener('DOMContentLoaded', () => {
   resizeBg();
   window.addEventListener('resize', resizeBg);
 
-  function createBgItem(randY = false) {
+  function createBgItem(randY = false, colIdx = null) {
+    const col = colIdx !== null ? (colIdx % BG_COLS) : Math.floor(Math.random() * BG_COLS);
+    const colW = bgW / BG_COLS;
     const kind = Math.random() < 0.36 ? 'skullette' : 'wingedHeart';
     return {
+      col,
       kind,
-      x: Math.random() * bgW,
-      y: randY ? Math.random() * bgH : bgH + 36,
-      size: 11 + Math.random() * 11,
-      vy: 0.3 + Math.random() * 0.65,
-      vx: (Math.random() - 0.5) * 0.4,
+      x: col * colW + (0.12 + Math.random() * 0.76) * colW,
+      y: randY ? Math.random() * bgH : bgH + 30 + Math.random() * 40,
+      size: 11 + Math.random() * 10,
+      vy: 0.3 + Math.random() * 0.58,
+      vx: (Math.random() - 0.5) * 0.28,
       phase: Math.random() * Math.PI * 2,
-      phaseSpd: 0.025 + Math.random() * 0.03,
-      opacity: 0.18 + Math.random() * 0.34,
+      phaseSpd: 0.024 + Math.random() * 0.028,
+      opacity: 0.18 + Math.random() * 0.32,
       color: Math.random() < 0.72 ? '#ff1483' : '#a855f7'
     };
   }
-  const bgItemCount = prefersReducedMotion ? 10 : (bgW < 540 ? 16 : 22);
-  for (let i = 0; i < bgItemCount; i++) bgItems.push(createBgItem(true));
+  function createDust(randY = false) {
+    return {
+      x: Math.random() * bgW,
+      y: randY ? Math.random() * bgH : bgH + 10,
+      r: 1 + Math.random() * 1.8,
+      vy: 0.16 + Math.random() * 0.3,
+      phase: Math.random() * Math.PI * 2,
+      color: Math.random() < 0.65 ? '#ff7bc2' : '#c084fc'
+    };
+  }
+  const bgItemCount = prefersReducedMotion ? 10 : (bgW < 540 ? 20 : 25);
+  for (let i = 0; i < bgItemCount; i++) bgItems.push(createBgItem(true, i));
+  const dustCount = prefersReducedMotion ? 10 : (bgW < 540 ? 26 : 36);
+  for (let i = 0; i < dustCount; i++) bgDust.push(createDust(true));
 
   setInterval(() => {
     if (document.hidden || prefersReducedMotion) return;
@@ -345,13 +380,31 @@ document.addEventListener('DOMContentLoaded', () => {
         return eye.life < eye.maxLife;
       });
 
+      // İnce parıltı tozları (ölü bölgeleri dengeler)
+      for (let i = 0; i < bgDust.length; i++) {
+        const d = bgDust[i];
+        d.y -= d.vy * speedMult;
+        d.phase += 0.04 * speedMult;
+        if (d.y < -10) {
+          bgDust[i] = createDust(false);
+        } else {
+          bgCtx.save();
+          bgCtx.globalAlpha = (0.14 + (Math.sin(d.phase) * 0.5 + 0.5) * 0.18) * (phase === 4 ? 0.7 : 1);
+          bgCtx.fillStyle = d.color;
+          bgCtx.beginPath();
+          bgCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          bgCtx.fill();
+          bgCtx.restore();
+        }
+      }
+
       for (let i = 0; i < bgItems.length; i++) {
         const it = bgItems[i];
         it.y -= it.vy * speedMult;
         it.phase += it.phaseSpd * speedMult;
-        it.x += (it.vx + Math.sin(it.phase) * 0.45) * speedMult;
+        it.x += (it.vx + Math.sin(it.phase) * 0.38) * speedMult;
         if (it.y < -40 || it.x < -50 || it.x > bgW + 50) {
-          bgItems[i] = createBgItem(false);
+          bgItems[i] = createBgItem(false, it.col);
         } else if (it.kind === 'skullette') {
           drawSkullette(it);
         } else {
@@ -522,6 +575,39 @@ document.addEventListener('DOMContentLoaded', () => {
     el.addEventListener('pointercancel', finishDrag);
   });
 
+  function triggerBrewRipple(color = '#ffffff') {
+    brewRipple.setAttribute('stroke', color);
+    brewRipple.classList.remove('ping');
+    void brewRipple.offsetWidth;
+    brewRipple.classList.add('ping');
+  }
+
+  function spawnPotionSteam(color1, color2, count = 5, tall = false) {
+    const r = cauldronArea.getBoundingClientRect();
+    const cx = r.left + r.width / 2;
+    const cy = r.top + r.height * 0.33;
+    for (let i = 0; i < count; i++) {
+      const puff = document.createElement('span');
+      puff.className = 'potion-steam';
+      const sz = (tall ? 34 : 24) + Math.random() * (tall ? 30 : 22);
+      const col = i % 2 === 0 ? color1 : color2;
+      const sx = (Math.random() - 0.5) * (tall ? 96 : 70);
+      const sy = -(tall ? 130 + Math.random() * 110 : 72 + Math.random() * 58);
+      const sd = (tall ? 1.15 : 0.95) + Math.random() * 0.35;
+      puff.style.cssText = `
+        left:${cx + (Math.random() - 0.5) * 44}px;
+        top:${cy}px;
+        width:${sz}px; height:${sz}px;
+        background:radial-gradient(circle, ${col} 0%, transparent 72%);
+        --sx:${sx.toFixed(1)}px;
+        --sy:${sy.toFixed(1)}px;
+        --sd:${sd.toFixed(2)}s;
+      `;
+      document.body.appendChild(puff);
+      setTimeout(() => puff.remove(), Math.round(sd * 1000) + 60);
+    }
+  }
+
   function pourBottleIntoCauldron(el, curDx, curDy) {
     isBusyPouring = true;
     el.classList.add('pouring');
@@ -543,12 +629,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
     setMouthAnticipation(true);
 
+    // 1) Mantar tıpa fırlasın
+    setTimeout(() => {
+      el.classList.add('pop-cork');
+      sfxCorkPop();
+    }, 100);
+
+    // 2) Sıvı aksın, şişe boşalsın, kazan buhar & dalga çıkarsın
     setTimeout(() => {
       pourStream.classList.add('active');
+      el.classList.add('draining');
       sfxPourAndGulp(pouredCount + 1);
+      triggerBrewRipple(col2);
+      spawnPotionSteam(col1, col2, 5, false);
       spawnBurst(cRect.left + cRect.width / 2, cRect.top + 86, 14, col1);
-    }, 240);
 
+      brewC1.setAttribute('stop-color', col1);
+      brewC2.setAttribute('stop-color', col2);
+      brewC3.setAttribute('stop-color', (pouredCount + 1) % 2 === 0 ? '#a855f7' : '#ff1483');
+    }, 230);
+
+    // 3) Dökme bitsin, kazan yutkunsun
     setTimeout(() => {
       pourStream.classList.remove('active');
       el.style.transition = '';
@@ -558,19 +659,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
       pouredCount++;
       triggerGulpAndHappy();
-
-      brewC1.setAttribute('stop-color', col1);
-      brewC2.setAttribute('stop-color', col2);
-      brewC3.setAttribute('stop-color', pouredCount % 2 === 0 ? '#a855f7' : '#ff1483');
       cauldronNeon.style.transform = `scale(${1 + pouredCount * 0.06})`;
 
       setWhisper(el.dataset.whisper);
       isBusyPouring = false;
 
       if (pouredCount >= 4) {
-        setTimeout(enterStirPhase, 950);
+        // 4. şişeden sonra kazanda kısa bir kabarma & buhar dalgası, sonra kepçe dalışı
+        setTimeout(() => {
+          cauldronArea.classList.add('surging');
+          spawnPotionSteam('#ff1483', '#c084fc', 7, true);
+          triggerBrewRipple('#ff7bc2');
+          setTimeout(() => {
+            cauldronArea.classList.remove('surging');
+            enterStirPhase();
+          }, 520);
+        }, 650);
       }
-    }, 820);
+    }, 960);
   }
 
   /* ============================================
@@ -602,20 +708,70 @@ document.addEventListener('DOMContentLoaded', () => {
     ladleAngle = Math.PI * 0.34;
     angularVelocity = 0;
     floatingBottles.classList.add('hidden');
-    stirPad.classList.remove('hidden');
+    stirPad.classList.remove('hidden', 'fading');
+    stirPad.style.opacity = '0';
     stirGuide.classList.remove('hidden');
-    ladleSvg.classList.remove('hidden');
+    ladleSvg.classList.remove('hidden', 'exiting');
+
+    // Kepçe yukarıdan süzülerek kazanın içine dalsın
+    ladleSvg.classList.add('entering');
+    ladleSvg.style.opacity = '0';
+    ladleSvg.style.transform = 'translate(calc(-50% + 22px), -110px) rotate(12deg) scale(0.95)';
 
     // Görünür olduktan sonra gerçek SVG çevre uzunluğunu ölç (iOS Safari güvenli)
     const measured = stirArc.getTotalLength ? stirArc.getTotalLength() : 0;
     if (measured > 50) stirArcLen = measured;
     stirArc.setAttribute('stroke-dasharray', String(stirArcLen));
     stirArc.setAttribute('stroke-dashoffset', String(stirArcLen));
-    updateLadlePose();
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        ladleSvg.style.opacity = '1';
+        updateLadlePose();
+      });
+    });
+
+    setTimeout(() => {
+      ladleSvg.classList.remove('entering');
+      triggerBrewRipple('#ff7bc2');
+      spawnPotionSteam('#ff1483', '#ff7bc2', 3, false);
+      stirPad.style.opacity = '1';
+    }, 460);
 
     stirPercent.textContent = '0%';
     setWhisper('Tüm özler birleşti… kazan şimdi senin elini bekliyor.');
     startStirLoop();
+  }
+
+  function transitionToRunePhase() {
+    phase = 2.5; // ara geçiş durumu
+    stirActive = false;
+    cauldronArea.classList.remove('hot');
+    cauldronArea.classList.add('surging');
+
+    // Kepçe yukarı çekilip kaybolsun, karıştırma halkası solsun
+    stirPad.classList.add('fading');
+    stirGuide.classList.add('hidden');
+    ladleSvg.classList.add('exiting');
+    ladleSvg.style.transform = 'translate(-50%, -120px) rotate(-14deg) scale(0.85)';
+
+    const r = cauldronArea.getBoundingClientRect();
+    spawnBurst(r.left + r.width / 2, r.top + 88, 26, '#ff1483');
+    triggerBrewRipple('#ffffff');
+    spawnPotionSteam('#ff1483', '#c084fc', 8, true);
+    setWhisper('İksir kıvamına geldi… dumanın içinden büyü yükseliyor!');
+
+    setTimeout(() => {
+      spawnPotionSteam('#ff7bc2', '#a855f7', 6, true);
+    }, 260);
+
+    setTimeout(() => {
+      cauldronArea.classList.remove('surging');
+      ladleSvg.classList.remove('exiting');
+      stirPad.classList.remove('fading');
+      stirPad.style.opacity = '';
+      enterRunePhase();
+    }, 820);
   }
 
   function startStirLoop() {
@@ -641,11 +797,7 @@ document.addEventListener('DOMContentLoaded', () => {
       stirArc.setAttribute('stroke-dashoffset', String(stirArcLen * (1 - smoothProgress)));
 
       if (smoothProgress >= 0.995) {
-        stirActive = false;
-        cauldronArea.classList.remove('hot');
-        const r = cauldronArea.getBoundingClientRect();
-        spawnBurst(r.left + r.width / 2, r.top + 88, 26, '#ff1483');
-        enterRunePhase();
+        transitionToRunePhase();
         return;
       }
 
@@ -703,6 +855,8 @@ document.addEventListener('DOMContentLoaded', () => {
   let trailStrokes = [];
   let isDrawingRune = false;
   let runeDone = false;
+  let runeSealing = false;
+  let runeSealStart = 0;
   let pulsePhase = 0;
   let runeRaf = null;
 
@@ -746,6 +900,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function enterRunePhase() {
     phase = 3;
     runeDone = false;
+    runeSealing = false;
     litSet.clear();
     trailStrokes = [];
     setupRuneCanvasDpr();
@@ -825,13 +980,44 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       runeCtx.beginPath();
-      runeCtx.arc(p.x, p.y, lit ? 8 : 5.5, 0, Math.PI * 2);
+      runeCtx.arc(p.x, p.y, lit ? (runeSealing ? 9.5 : 8) : 5.5, 0, Math.PI * 2);
       runeCtx.fillStyle = lit ? '#ffffff' : '#ff4da6';
       runeCtx.shadowColor = lit ? '#ff1483' : '#a855f7';
-      runeCtx.shadowBlur = lit ? 20 : 10;
+      runeCtx.shadowBlur = lit ? (runeSealing ? 28 : 20) : 10;
       runeCtx.fill();
       runeCtx.restore();
     });
+
+    // Rün tamamlandığında: kusursuz birleşen ve parlayan tam neon kalp!
+    if (runeSealing) {
+      const elapsed = Math.min(1, (performance.now() - runeSealStart) / 680);
+      const scale = 1 + Math.sin(elapsed * Math.PI) * 0.1;
+      runeCtx.save();
+      runeCtx.translate(170, 178);
+      runeCtx.scale(scale, scale);
+      runeCtx.translate(-170, -178);
+
+      runeCtx.beginPath();
+      heartCurve.forEach((p, idx) => {
+        if (idx === 0) runeCtx.moveTo(p.x, p.y);
+        else runeCtx.lineTo(p.x, p.y);
+      });
+      runeCtx.closePath();
+
+      runeCtx.globalAlpha = Math.min(1, elapsed * 1.6);
+      runeCtx.strokeStyle = '#ff1483';
+      runeCtx.lineWidth = 11 + elapsed * 4;
+      runeCtx.shadowColor = '#ff1483';
+      runeCtx.shadowBlur = 32;
+      runeCtx.stroke();
+
+      runeCtx.strokeStyle = '#ffffff';
+      runeCtx.lineWidth = 3.8;
+      runeCtx.shadowColor = '#ffd6ec';
+      runeCtx.shadowBlur = 18;
+      runeCtx.stroke();
+      runeCtx.restore();
+    }
   }
 
   function getRuneCoords(e) {
@@ -871,12 +1057,19 @@ document.addEventListener('DOMContentLoaded', () => {
       runeCounter.textContent = `${litSet.size} / ${runeNodes.length}`;
     }
 
-    // %100 — tüm 12 nokta tamamlanmadan bitmez!
+    // %100 — tüm 12 nokta tamamlanınca önce kusursuz kalbe birleşip parlasın!
     if (litSet.size >= runeNodes.length) {
       runeDone = true;
+      runeSealing = true;
+      runeSealStart = performance.now();
       isDrawingRune = false;
-      runeHint.textContent = 'Kalp rünü mühürlendi!';
-      setTimeout(completeRitual, 260);
+      runeHint.textContent = 'Kalp rünü birleşti ve mühürlendi!';
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+        setTimeout(() => playTone(f, 0.9, 0.05, 'sine'), i * 70);
+      });
+      const cr = runeCanvas.getBoundingClientRect();
+      spawnBurst(cr.left + cr.width / 2, cr.top + cr.height / 2, 24, '#ffd6ec');
+      setTimeout(completeRitual, 760);
     }
   }
 
@@ -942,19 +1135,43 @@ document.addEventListener('DOMContentLoaded', () => {
       spawnBurst(sx, sy, 32, '#ff1483');
     }, 200);
 
-    // 3. Aşama: Tabut kapağı yumuşakça çözülür ve mektup açılır
+    // 3. Aşama: İki kanatlı 3D tabut kapağı yana açılır, içeriden sıcak ışık sızar
+    setTimeout(() => {
+      sealedCoffin.classList.add('doors-open');
+    }, 400);
+
+    // 4. Aşama: Tabut kapağı çözülüp mektup öne yükselir
     setTimeout(() => {
       sealedCoffin.classList.add('cracking');
-    }, 460);
+    }, 780);
 
     setTimeout(() => {
       sealedCoffin.classList.add('hidden');
-      sealedCoffin.classList.remove('cracking');
+      sealedCoffin.classList.remove('cracking', 'doors-open');
       waxSealBtn.classList.remove('cracking', 'split');
       openedCoffin.classList.remove('hidden');
       window.scrollTo(0, 0);
-    }, 860);
+
+      // Sürpriz cümle açılınca minik kıvılcım
+      setTimeout(() => {
+        const punch = document.getElementById('punchline');
+        if (punch && !openedCoffin.classList.contains('hidden')) {
+          const pr = punch.getBoundingClientRect();
+          spawnBurst(pr.left + pr.width / 2, pr.top + pr.height / 2, 10, '#ff7bc2');
+        }
+      }, 980);
+    }, 1140);
   });
+
+  if (loveHeartBtn) {
+    loveHeartBtn.addEventListener('click', () => {
+      ensureAudio();
+      playTone(783.99, 0.55, 0.045, 'sine');
+      setTimeout(() => playTone(1046.5, 0.65, 0.04, 'sine'), 80);
+      const r = loveHeartBtn.getBoundingClientRect();
+      spawnBurst(r.left + r.width / 2, r.top + r.height / 2, 20, '#ff1483');
+    });
+  }
 
   /* ========== TEKRAR OYNA ========== */
   replayBtn.addEventListener('click', () => {
@@ -962,6 +1179,7 @@ document.addEventListener('DOMContentLoaded', () => {
     pouredCount = 0;
     isBusyPouring = false;
     isOpeningSeal = false;
+    runeSealing = false;
     targetProgress = 0;
     smoothProgress = 0;
     vortexDeg = 0;
@@ -969,7 +1187,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (runeRaf) cancelAnimationFrame(runeRaf);
 
     bottleEls.forEach((el) => {
-      el.classList.remove('used', 'dragging', 'pouring');
+      el.classList.remove('used', 'dragging', 'pouring', 'pop-cork', 'draining');
       el.style.transform = '';
       el.style.transition = '';
     });
@@ -978,9 +1196,12 @@ document.addEventListener('DOMContentLoaded', () => {
     brewC3.setAttribute('stop-color', '#a855f7');
     brewVortex.setAttribute('transform', 'rotate(0)');
     brewVortex.setAttribute('opacity', '0.58');
+    brewRipple.classList.remove('ping');
     cauldronNeon.style.transform = '';
     ladleSvg.style.transform = '';
-    cauldronArea.classList.remove('hot', 'gulp', 'blink');
+    ladleSvg.style.opacity = '';
+    ladleSvg.classList.remove('entering', 'exiting');
+    cauldronArea.classList.remove('hot', 'gulp', 'blink', 'surging');
     pourStream.classList.remove('active');
     setMouthAnticipation(false);
     eyeLeftOpen.setAttribute('opacity', '1');
@@ -989,13 +1210,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     finalStage.classList.add('hidden');
     finalStage.setAttribute('aria-hidden', 'true');
-    sealedCoffin.classList.remove('hidden', 'cracking');
+    sealedCoffin.classList.remove('hidden', 'cracking', 'doors-open');
     waxSealBtn.classList.remove('cracking', 'split');
     openedCoffin.classList.add('hidden');
     stage.classList.remove('hidden', 'leaving');
     introBox.classList.remove('hidden');
     floatingBottles.classList.add('hidden');
-    stirPad.classList.add('hidden');
+    stirPad.classList.add('hidden', 'fading');
+    stirPad.style.opacity = '';
     stirGuide.classList.add('hidden');
     ladleSvg.classList.add('hidden');
     runeOverlay.classList.add('hidden');
