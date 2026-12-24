@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#040207" />
+  <title>Draculaura’nın Kazanı</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%23040207%22 stroke=%22%23ff1483%22 stroke-width=%226%22/><path d=%22M50 72 C50 72 24 55 24 39 C24 30 31 24 39 24 C44 24 48 27 50 31 C52 27 56 24 61 24 C69 24 76 30 76 39 C76 55 50 72 50 72 Z%22 fill=%22%23ff1483%22/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Arka plan Canvas: kurdeleli kafatasları, kanatlı kalpler, göz kırpan karanlık gözler -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Köşe Örümcek Ağları & İpten Sarkan Minik Kalp -->
+  <svg class="cobweb cobweb-tl" viewBox="0 0 150 150" aria-hidden="true">
+    <path d="M0 0 L150 0 M0 0 L132 58 M0 0 L102 102 M0 0 L58 132 M0 0 L0 150" stroke="rgba(255,20,131,0.2)" stroke-width="1" fill="none"/>
+    <path d="M36 0 Q30 22 22 28 Q16 32 0 36" stroke="rgba(255,20,131,0.16)" stroke-width="1" fill="none"/>
+    <path d="M76 0 Q64 44 48 58 Q36 68 0 76" stroke="rgba(255,20,131,0.14)" stroke-width="1" fill="none"/>
+    <path d="M118 0 Q98 66 76 86 Q58 102 0 118" stroke="rgba(255,20,131,0.1)" stroke-width="1" fill="none"/>
+    <line x1="76" y1="54" x2="76" y2="112" stroke="rgba(255,123,194,0.28)" stroke-width="1"/>
+    <path d="M76 122 C76 122 69 117 69 113 C69 110.5 71 109 73 109 C74.5 109 75.5 110 76 111 C76.5 110 77.5 109 79 109 C81 109 83 110.5 83 113 C83 117 76 122 76 122 Z" fill="#ff1483" opacity="0.65"/>
+  </svg>
+  <svg class="cobweb cobweb-tr" viewBox="0 0 150 150" aria-hidden="true">
+    <path d="M0 0 L150 0 M0 0 L132 58 M0 0 L102 102 M0 0 L58 132 M0 0 L0 150" stroke="rgba(255,20,131,0.2)" stroke-width="1" fill="none"/>
+    <path d="M36 0 Q30 22 22 28 Q16 32 0 36" stroke="rgba(255,20,131,0.16)" stroke-width="1" fill="none"/>
+    <path d="M76 0 Q64 44 48 58 Q36 68 0 76" stroke="rgba(255,20,131,0.14)" stroke-width="1" fill="none"/>
+    <path d="M118 0 Q98 66 76 86 Q58 102 0 118" stroke="rgba(255,20,131,0.1)" stroke-width="1" fill="none"/>
+  </svg>
+
+  <!-- Patlama Flaşı -->
+  <div class="flash-layer" id="flash-layer" aria-hidden="true"></div>
+
+  <!-- ========== ANA SAHNE (GİRİŞ + MİNİ OYUNLAR) ========== -->
+  <main class="stage" id="stage">
+    <div class="stage-inner">
+
+      <!-- Fısıltı satırı -->
+      <p class="whisper" id="whisper">karanlıkta bir şey fokurduyor…</p>
+
+      <!-- SAHNE ALANI (Kazan + Etrafında Kutusuz Uçuşan 4 Şişe) -->
+      <div class="ritual-arena" id="ritual-arena">
+
+        <!-- KUTUSUZ, ETRAFTA DAĞINIK SÜZÜLEN 4 ŞİŞE (Phase 1) -->
+        <div class="floating-bottles hidden" id="floating-bottles">
+
+          <!-- Şişe 1 (Sol Üst): Ay Işığı Gülüşü -->
+          <div class="bottle-float pos-tl" data-id="moon" data-color="#c084fc" data-color2="#e9d5ff" data-whisper="Ay ışığı gibi parladı… kazan bunu sevdi.">
+            <svg class="bottle-svg" viewBox="0 0 70 86" aria-hidden="true">
+              <rect x="28" y="6" width="14" height="9" rx="2" fill="#5e3a73" stroke="#e9d5ff" stroke-width="1.2"/>
+              <path d="M26 15 L44 15 L42 25 L28 25 Z" fill="#1e1029" stroke="#c084fc" stroke-width="1.4"/>
+              <path d="M40 26 C22 28 14 44 18 62 C22 76 38 82 52 74 C40 72 34 62 34 50 C34 39 40 31 48 28 C45 26.5 42.5 26 40 26 Z" fill="#251335" stroke="#c084fc" stroke-width="2"/>
+              <path d="M22 52 C22 66 34 75 47 72 C37 69 32 60 32 50 Z" fill="#c084fc"/>
+              <circle cx="27" cy="60" r="2.2" fill="#fff" opacity="0.85"/>
+            </svg>
+            <span class="bottle-tag">Ay Işığı Gülüşü</span>
+          </div>
+
+          <!-- Şişe 2 (Sağ Üst): Vampir Kalbi Özü -->
+          <div class="bottle-float pos-tr" data-id="heart" data-color="#ff1483" data-color2="#ff85c8" data-whisper="Elektrik pembesi fokurduyor… kalp atışı hızlandı.">
+            <svg class="bottle-svg" viewBox="0 0 70 86" aria-hidden="true">
+              <rect x="28" y="6" width="14" height="9" rx="2" fill="#6b1d45" stroke="#ffb3da" stroke-width="1.2"/>
+              <path d="M27 15 L43 15 L41 25 L29 25 Z" fill="#1e0c18" stroke="#ff4da6" stroke-width="1.4"/>
+              <path d="M35 78 C35 78 11 61 11 43 C11 32 19 26 27 26 C31 26 34 28 35 31 C36 28 39 26 43 26 C51 26 59 32 59 43 C59 61 35 78 35 78 Z" fill="#220b19" stroke="#ff1483" stroke-width="2"/>
+              <path d="M35 74 C35 74 15 59 15 46 L55 46 C55 59 35 74 35 74 Z" fill="#ff1483"/>
+              <circle cx="26" cy="54" r="2.5" fill="#ffd6ec" opacity="0.85"/>
+            </svg>
+            <span class="bottle-tag">Vampir Kalbi Özü</span>
+          </div>
+
+          <!-- Şişe 3 (Sol Alt): Yasak Sürpriz Tozu -->
+          <div class="bottle-float pos-bl" data-id="secret" data-color="#ff4da6" data-color2="#f472b6" data-whisper="Kazan kıkırdadı… büyük bir sır saklı burada.">
+            <svg class="bottle-svg" viewBox="0 0 70 86" aria-hidden="true">
+              <path d="M16 42 Q4 32 3 46 Q9 47 11 54 Q16 50 20 52" fill="#2a1235" stroke="#ff4da6" stroke-width="1.4"/>
+              <path d="M54 42 Q66 32 67 46 Q61 47 59 54 Q54 50 50 52" fill="#2a1235" stroke="#ff4da6" stroke-width="1.4"/>
+              <rect x="28" y="7" width="14" height="9" rx="2" fill="#4f1c42" stroke="#ff99cc" stroke-width="1.2"/>
+              <path d="M27 16 L43 16 L42 26 L28 26 Z" fill="#180a1f" stroke="#ff4da6" stroke-width="1.4"/>
+              <polygon points="28,26 42,26 52,46 47,76 23,76 18,46" fill="#1a0b22" stroke="#ff4da6" stroke-width="2"/>
+              <polygon points="21,50 49,50 45,73 25,73" fill="#ff4da6"/>
+              <circle cx="32" cy="60" r="1.8" fill="#fff"/>
+              <circle cx="40" cy="66" r="1.5" fill="#ffd6ec"/>
+              <circle cx="36" cy="55" r="1.4" fill="#fff"/>
+            </svg>
+            <span class="bottle-tag">Yasak Sürpriz Tozu</span>
+          </div>
+
+          <!-- Şişe 4 (Sağ Alt): Mutluluğun Gözyaşı -->
+          <div class="bottle-float pos-br" data-id="tear" data-color="#7dd3fc" data-color2="#e879f9" data-whisper="Kristal gibi parladı… en saf damla kazana karıştı.">
+            <svg class="bottle-svg" viewBox="0 0 70 86" aria-hidden="true">
+              <defs>
+                <linearGradient id="tearFill" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#7dd3fc"/>
+                  <stop offset="55%" stop-color="#c084fc"/>
+                  <stop offset="100%" stop-color="#e879f9"/>
+                </linearGradient>
+              </defs>
+              <rect x="29" y="6" width="12" height="9" rx="2" fill="#2d3b5e" stroke="#bae6fd" stroke-width="1.2"/>
+              <path d="M35 17 C35 17 15 44 15 58 C15 70 24 78 35 78 C46 78 55 70 55 58 C55 44 35 17 35 17 Z" fill="#101829" stroke="#7dd3fc" stroke-width="2"/>
+              <path d="M18 54 C18 67 25 75 35 75 C45 75 52 67 52 54 Z" fill="url(#tearFill)"/>
+              <path d="M24 52 Q26 44 31 35" stroke="rgba(255,255,255,0.55)" stroke-width="2" stroke-linecap="round" fill="none"/>
+            </svg>
+            <span class="bottle-tag">Mutluluğun Gözyaşı</span>
+          </div>
+
+        </div>
+
+        <!-- KAZAN MERKEZİ -->
+        <div class="cauldron-area" id="cauldron-area">
+          <div class="cauldron-neon" id="cauldron-neon"></div>
+
+          <!-- Dökülen sıvı akışı -->
+          <svg class="pour-stream" id="pour-stream" viewBox="0 0 80 120" aria-hidden="true">
+            <path id="pour-path" d="M40 0 Q42 55 40 115" stroke="#ff1483" stroke-width="9" stroke-linecap="round" fill="none"/>
+            <path id="pour-core" d="M40 0 Q42 55 40 115" stroke="#ffd6ec" stroke-width="3" stroke-linecap="round" fill="none"/>
+          </svg>
+
+          <!-- Phase 2: Geniş & Pürüzsüz Daire Karıştırma Alanı -->
+          <div class="stir-pad hidden" id="stir-pad">
+            <svg class="stir-ring-svg" viewBox="0 0 240 110" aria-hidden="true">
+              <ellipse cx="120" cy="55" rx="92" ry="30" fill="none" stroke="rgba(255,123,194,0.24)" stroke-width="3" stroke-dasharray="6 6"/>
+              <ellipse id="stir-arc" cx="120" cy="55" rx="92" ry="30" fill="none" stroke="#ff1483" stroke-width="4.5" stroke-linecap="round"/>
+            </svg>
+            <div class="stir-percent" id="stir-percent">0%</div>
+          </div>
+
+          <!-- Gotik Kepçe (3D Yörüngede Pürüzsüz Döner) -->
+          <svg class="ladle-svg hidden" id="ladle-svg" viewBox="0 0 64 136" aria-hidden="true">
+            <defs>
+              <linearGradient id="ladleWood" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#5a2e70"/>
+                <stop offset="100%" stop-color="#1b0b26"/>
+              </linearGradient>
+            </defs>
+            <!-- Sap -->
+            <path d="M29 14 L35 14 L37 112 C37 124 27 124 27 112 Z" fill="url(#ladleWood)" stroke="#ff7bc2" stroke-width="1.6"/>
+            <!-- Tepede yarasa kanadı -->
+            <path d="M32 16 L12 6 L19 20 L32 16 L45 20 L52 6 Z" fill="#ff1483" stroke="#ffd6ec" stroke-width="1.1"/>
+            <circle cx="32" cy="15" r="3.4" fill="#fff"/>
+          </svg>
+
+          <!-- Buhar & Baloncuklar -->
+          <div class="steam-box" aria-hidden="true">
+            <span class="bub b1"></span>
+            <span class="bub b2"></span>
+            <span class="bub b3"></span>
+            <span class="bub b4"></span>
+            <span class="spark sp1"></span>
+            <span class="spark sp2"></span>
+            <span class="spark sp3"></span>
+          </div>
+
+          <!-- CANLI MONSTER HIGH KAZAN SVG (Gotik Vampir Sırıtışı + Göz Takibi + Yutkunma) -->
+          <svg class="cauldron-svg" id="cauldron-svg" viewBox="0 0 300 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Draculaura Kazanı">
+            <defs>
+              <radialGradient id="potBody" cx="35%" cy="30%" r="74%">
+                <stop offset="0%" stop-color="#2c1d38"/>
+                <stop offset="55%" stop-color="#120b18"/>
+                <stop offset="100%" stop-color="#050308"/>
+              </radialGradient>
+              <linearGradient id="brewFill" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop id="brew-c1" offset="0%" stop-color="#ff1483"/>
+                <stop id="brew-c2" offset="50%" stop-color="#ff7bc2"/>
+                <stop id="brew-c3" offset="100%" stop-color="#a855f7"/>
+              </linearGradient>
+              <filter id="glowPink" x="-35%" y="-35%" width="170%" height="170%">
+                <feGaussianBlur stdDeviation="4.5" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+              <clipPath id="brewClip">
+                <ellipse cx="150" cy="88" rx="70" ry="14"/>
+              </clipPath>
+            </defs>
+
+            <!-- Zemin neon yansıma -->
+            <ellipse cx="150" cy="238" rx="90" ry="14" fill="rgba(255, 20, 131, 0.24)"/>
+
+            <!-- Kazan Ayakları -->
+            <path d="M84 202 L68 232 C66 237 78 240 84 234 L102 210 Z" fill="#0c0811" stroke="#422957" stroke-width="1.8"/>
+            <path d="M216 202 L232 232 C234 237 222 240 216 234 L198 210 Z" fill="#0c0811" stroke="#422957" stroke-width="1.8"/>
+            <path d="M142 214 L139 237 C139 242 161 242 161 237 L158 214 Z" fill="#09060d" stroke="#301e40" stroke-width="1.8"/>
+
+            <!-- Yarasa Kanatlı Kulplar -->
+            <path d="M68 122 C36 112 24 136 40 155 C48 148 57 152 68 156" stroke="#452b5b" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M232 122 C264 112 276 136 260 155 C252 148 243 152 232 156" stroke="#452b5b" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+            <!-- Gövde -->
+            <path d="M72 90 C50 130 58 188 96 212 C125 228 175 228 204 212 C242 188 250 130 228 90 Z"
+                  fill="url(#potBody)" stroke="#4f3068" stroke-width="2.2"/>
+
+            <!-- Pembe Kurdele -->
+            <g transform="translate(150, 112)">
+              <path d="M0 0 L-15 -8 L-12 8 Z" fill="#ff1483" stroke="#ffc2e2" stroke-width="1"/>
+              <path d="M0 0 L15 -8 L12 8 Z" fill="#ff1483" stroke="#ffc2e2" stroke-width="1"/>
+              <circle cx="0" cy="0" r="4" fill="#ffe3f2"/>
+            </g>
+
+            <!-- CANLI MONSTER HIGH YÜZÜ -->
+            <g id="cauldron-face">
+              <!-- Sol Göz + Keskin Gotik Kirpik -->
+              <g id="eye-left-open">
+                <path d="M107 140 L100 134 M110 136 L105 129" stroke="#ff7bc2" stroke-width="2" stroke-linecap="round"/>
+                <ellipse cx="122" cy="144" rx="12" ry="13.5" fill="#180821" stroke="#ff4da6" stroke-width="1.9"/>
+                <g id="pupil-left">
+                  <circle cx="122" cy="144" r="7.4" fill="#ff1483" filter="url(#glowPink)"/>
+                  <circle cx="122" cy="144" r="3.4" fill="#12020d"/>
+                  <circle cx="119.5" cy="141" r="2.3" fill="#ffffff"/>
+                </g>
+              </g>
+
+              <!-- Sağ Göz + Keskin Gotik Kirpik -->
+              <g id="eye-right-open">
+                <path d="M193 140 L200 134 M190 136 L195 129" stroke="#ff7bc2" stroke-width="2" stroke-linecap="round"/>
+                <ellipse cx="178" cy="144" rx="12" ry="13.5" fill="#180821" stroke="#ff4da6" stroke-width="1.9"/>
+                <g id="pupil-right">
+                  <circle cx="178" cy="144" r="7.4" fill="#ff1483" filter="url(#glowPink)"/>
+                  <circle cx="178" cy="144" r="3.4" fill="#12020d"/>
+                  <circle cx="175.5" cy="141" r="2.3" fill="#ffffff"/>
+                </g>
+              </g>
+
+              <!-- Mutlu Göz (^ ^) - yutkununca -->
+              <g id="eyes-happy" opacity="0">
+                <path d="M110 146 Q122 133 134 146" stroke="#ff7bc2" stroke-width="3.2" stroke-linecap="round" fill="none" filter="url(#glowPink)"/>
+                <path d="M166 146 Q178 133 190 146" stroke="#ff7bc2" stroke-width="3.2" stroke-linecap="round" fill="none" filter="url(#glowPink)"/>
+              </g>
+
+              <!-- MONSTER HIGH KORKUTUCU-TATLI DİKİŞLİ VAMPİR SIRITIŞI (Idle) -->
+              <g id="mouth-idle">
+                <!-- Geniş, hafif ürpertici kavisli ağız içi -->
+                <path d="M116 165 Q150 189 184 165 Q150 175 116 165 Z" fill="#1b0412" stroke="#ff4da6" stroke-width="2.2" stroke-linejoin="round"/>
+                <!-- Keskin vampir köpek dişleri + ortada minik dişler -->
+                <path d="M126 168 L131 178 L136 170 Z" fill="#fff"/>
+                <path d="M164 170 L169 178 L174 168 Z" fill="#fff"/>
+                <path d="M142 171 L145 176 L148 171.5 Z" fill="#ffe3f2"/>
+                <path d="M152 171.5 L155 176 L158 171 Z" fill="#ffe3f2"/>
+                <!-- Gotik dikiş çizgileri (ağız köşelerinde) -->
+                <path d="M113 161 L118 170 M187 161 L182 170" stroke="#ff7bc2" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M136 175 L137 180 M150 177 L150 183 M164 175 L163 180" stroke="rgba(255,123,194,0.65)" stroke-width="1.4" stroke-linecap="round"/>
+              </g>
+
+              <!-- MONSTER HIGH AÇIK VAMPİR AĞZI (Şişe yaklaşınca yutkunma öncesi) -->
+              <g id="mouth-open" opacity="0">
+                <path d="M122 164 Q150 156 178 164 Q176 192 150 194 Q124 192 122 164 Z" fill="#210314" stroke="#ff1483" stroke-width="2.4" filter="url(#glowPink)"/>
+                <!-- Üst keskin dişler -->
+                <path d="M130 163 L135 176 L140 163 Z" fill="#fff"/>
+                <path d="M160 163 L165 176 L170 163 Z" fill="#fff"/>
+                <!-- Alt keskin dişler -->
+                <path d="M137 190 L141 182 L145 191 Z" fill="#ffe3f2"/>
+                <path d="M155 191 L159 182 L163 190 Z" fill="#ffe3f2"/>
+                <!-- Dil parıltısı -->
+                <ellipse cx="150" cy="184" rx="11" ry="4.5" fill="#ff2e97" opacity="0.55"/>
+              </g>
+            </g>
+
+            <!-- Kazan Ağzı (Rim) -->
+            <ellipse cx="150" cy="88" rx="86" ry="22" fill="#170e21" stroke="#5b3878" stroke-width="2.6"/>
+
+            <!-- Parlayan İksir Yüzeyi -->
+            <ellipse id="brew-surface" cx="150" cy="88" rx="72" ry="15" fill="url(#brewFill)" filter="url(#glowPink)" opacity="0.96"/>
+
+            <!-- Dönen İksir Girdabı (Gerçek 3D perspektif düzlemi + elips kırpma) -->
+            <g clip-path="url(#brewClip)">
+              <g transform="translate(150, 88) scale(1, 0.21)">
+                <g id="brew-vortex" opacity="0.58">
+                  <path d="M0 -52 A52 52 0 0 1 46 24" stroke="rgba(255,255,255,0.72)" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+                  <path d="M0 52 A52 52 0 0 1 -46 -24" stroke="rgba(255,214,236,0.65)" stroke-width="5" stroke-linecap="round" fill="none"/>
+                  <path d="M-28 -18 A33 33 0 0 1 32 10" stroke="rgba(255,255,255,0.82)" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                  <path d="M26 16 A30 30 0 0 1 -28 -6" stroke="rgba(255,123,194,0.78)" stroke-width="4" stroke-linecap="round" fill="none"/>
+                  <circle cx="0" cy="0" r="10" stroke="rgba(255,255,255,0.6)" stroke-width="3.5" stroke-dasharray="14 10" fill="none"/>
+                </g>
+              </g>
+            </g>
+
+            <!-- Taşan Damla -->
+            <path d="M194 98 C198 110 193 122 198 126 C202 129 206 121 204 109 C202 103 200 99 199 96 Z" fill="#ff1483" opacity="0.9"/>
+            <path d="M100 99 C97 108 100 116 97 119 C94 121 91 115 93 106 Z" fill="#a855f7" opacity="0.82"/>
+          </svg>
+        </div>
+
+      </div>
+
+      <!-- PHASE 3: BÜYÜ RÜNÜ ÇİZİM ALANI (Eşit Aralıklı 12 Noktalı Kalp) -->
+      <div class="rune-overlay hidden" id="rune-overlay">
+        <div class="rune-counter" id="rune-counter">0 / 12</div>
+        <canvas id="rune-canvas" width="340" height="340"></canvas>
+        <p class="rune-hint" id="rune-hint">Parlayan noktaların tamamından geçerek kalbi kapat</p>
+      </div>
+
+      <!-- PHASE 0: GİRİŞ KONTROLÜ -->
+      <div class="intro-box" id="intro-box">
+        <h1 class="title">Draculaura’nın Kazanı</h1>
+        <p class="subtitle">İksiri hazırla, büyüyü çiz, içindeki sırrı aç.</p>
+        <button class="neon-btn" id="start-btn" type="button">
+          <span>Başla</span>
+          <svg class="btn-bat" viewBox="0 0 28 16" aria-hidden="true">
+            <path d="M14 5 Q8 0 1 4 Q6 8 4 13 Q9 10 14 14 Q19 10 24 13 Q22 8 27 4 Q20 0 14 5 Z" fill="currentColor"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- PHASE 2: KARIŞTIRMA İPUCU -->
+      <div class="stir-guide hidden" id="stir-guide">
+        <p class="tray-guide">Parmağınla kazanın ağzında <strong>daire çizerek</strong> kepçeyi çevir</p>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ========== PHASE 4: MÜHÜRLÜ TABUT-ZARF → MEKTUP ========== -->
+  <section class="final-stage hidden" id="final-stage" aria-hidden="true">
+
+    <div class="sealed-coffin" id="sealed-coffin">
+      <div class="coffin-shell closed">
+        <div class="coffin-inner-closed">
+          <p class="seal-eyebrow">İKSİR TAMAMLANDI</p>
+          <h2 class="seal-title">Sana Bir Mektup Çıktı</h2>
+          <p class="seal-sub">Açmak için balmumu mührüne dokun</p>
+
+          <button class="wax-seal-btn" id="wax-seal-btn" type="button" aria-label="Mührü Kır">
+            <svg class="wax-svg" viewBox="0 0 110 110" aria-hidden="true">
+              <defs>
+                <radialGradient id="waxGrad" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#ff66b5"/>
+                  <stop offset="55%" stop-color="#ff1483"/>
+                  <stop offset="100%" stop-color="#8a0949"/>
+                </radialGradient>
+                <clipPath id="waxHalfLeft">
+                  <polygon points="0,0 56,0 51,32 59,54 50,78 56,110 0,110"/>
+                </clipPath>
+                <clipPath id="waxHalfRight">
+                  <polygon points="56,0 110,0 110,110 56,110 50,78 59,54 51,32"/>
+                </clipPath>
+              </defs>
+
+              <!-- Sol Mühür Parçası -->
+              <g class="wax-half wax-half-left" clip-path="url(#waxHalfLeft)">
+                <path d="M55 6 C68 5 79 11 89 18 C98 26 104 39 103 53 C104 68 97 82 86 91 C76 100 62 104 49 103 C34 103 21 96 14 84 C6 72 5 56 8 42 C11 28 21 16 34 11 C41 8 48 6 55 6 Z"
+                      fill="url(#waxGrad)" stroke="#ffb3da" stroke-width="2"/>
+                <circle cx="55" cy="55" r="34" fill="none" stroke="rgba(255,255,255,0.32)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <path d="M55 71 C55 71 37 59 37 48 C37 42 42 38 47 38 C51 38 54 40 55 43 C56 40 59 38 63 38 C68 38 73 42 73 48 C73 59 55 71 55 71 Z"
+                      fill="#1a0411" stroke="#ffd6ec" stroke-width="1.5"/>
+                <path d="M55 37 L45 31 L47 41 Z M55 37 L65 31 L63 41 Z" fill="#ffd6ec"/>
+              </g>
+
+              <!-- Sağ Mühür Parçası -->
+              <g class="wax-half wax-half-right" clip-path="url(#waxHalfRight)">
+                <path d="M55 6 C68 5 79 11 89 18 C98 26 104 39 103 53 C104 68 97 82 86 91 C76 100 62 104 49 103 C34 103 21 96 14 84 C6 72 5 56 8 42 C11 28 21 16 34 11 C41 8 48 6 55 6 Z"
+                      fill="url(#waxGrad)" stroke="#ffb3da" stroke-width="2"/>
+                <circle cx="55" cy="55" r="34" fill="none" stroke="rgba(255,255,255,0.32)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <path d="M55 71 C55 71 37 59 37 48 C37 42 42 38 47 38 C51 38 54 40 55 43 C56 40 59 38 63 38 C68 38 73 42 73 48 C73 59 55 71 55 71 Z"
+                      fill="#1a0411" stroke="#ffd6ec" stroke-width="1.5"/>
+                <path d="M55 37 L45 31 L47 41 Z M55 37 L65 31 L63 41 Z" fill="#ffd6ec"/>
+              </g>
+
+              <!-- Parlayan Kırılma Çatlağı -->
+              <path class="wax-crack-line" d="M56 6 L51 32 L59 54 L50 78 L56 104" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="seal-cta">MÜHRÜ KIR</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <article class="opened-coffin hidden" id="opened-coffin">
+      <div class="coffin-shell open">
+        <div class="coffin-inner-open">
+          <svg class="crest-svg" viewBox="0 0 120 32" aria-hidden="true">
+            <line x1="6" y1="16" x2="38" y2="16" stroke="rgba(255,123,194,0.45)" stroke-width="1"/>
+            <path d="M60 10 Q52 4 44 9 Q50 14 48 21 Q54 17 60 22 Q66 17 72 21 Q70 14 76 9 Q68 4 60 10 Z" fill="#ff1483"/>
+            <line x1="82" y1="16" x2="114" y2="16" stroke="rgba(255,123,194,0.45)" stroke-width="1"/>
+          </svg>
+
+          <p class="letter-tag">25 ARALIK · İLK MONSTER HIGH HEDİYEN</p>
+          <h2 class="letter-title">Tanrıçammm…</h2>
+
+          <div class="letter-body">
+            <p class="reveal-p" style="--d: 0.12s">
+              Senin için değerli olan, hep istediğin, seni çocuklar gibi mutlu edecek o şeyi düşündüm durdum.
+              Aslında fazla düşünmeme de gerek yokmuş, cevap zaten gözümün önündeymiş.
+              Artık sürekli oynayıp beni hatırlayabilirsin.
+            </p>
+
+            <p class="reveal-p" style="--d: 0.42s">
+              İşte sana Monster High aldırmamamın, konuşurken sürekli <em>“pişman olursun”</em> dememin yegâne sebebi bu —
+              <strong>çünkü ben aldım :D</strong> İlk oyuncağını ben aldım hehe.
+            </p>
+
+            <p class="reveal-p" style="--d: 0.72s">
+              Elimden gelse tüm dükkanı alırdım sana, yeter ki sen gülümse aşkım.
+              Elimde her şeyi mükemmel yapabilecek bir sihirli değneğim yok ama
+              kısa süre de olsa seni mutlu edebilecek bir kazanım var.
+            </p>
+
+            <p class="letter-sign reveal-p" style="--d: 1.02s">
+              Seni çok seviyorum aşkımmm.
+            </p>
+          </div>
+
+          <button class="replay-btn reveal-p" id="replay-btn" type="button" style="--d: 1.25s">
+            Kazanı Tekrar Kaynat
+          </button>
+        </div>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- Ses Kontrolü -->
+  <button class="sound-btn" id="sound-btn" type="button" aria-label="Sesi Aç veya Kapat" aria-pressed="true">
+    <svg id="sound-on-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+    </svg>
+    <svg id="sound-off-icon" class="hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <line x1="23" y1="9" x2="17" y2="15"></line>
+      <line x1="17" y1="9" x2="23" y2="15"></line>
+    </svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>

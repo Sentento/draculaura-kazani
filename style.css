@@ -1,0 +1,804 @@
+/* ============================================
+   DRACULAURA'NIN KAZANI — SPOOKY-CUTE NEON v2
+   Kutusuz Süzülen Şişeler · Gotik Vampir Ağız · 3D Kepçe
+   ============================================ */
+
+:root {
+  --bg: #040207;
+  --pink: #ff1483;
+  --pink-soft: #ff7bc2;
+  --purple: #a855f7;
+  --text: #f9eef6;
+  --muted: rgba(249, 238, 246, 0.66);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ========== ARKA PLAN ========== */
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cobweb {
+  position: fixed;
+  top: 0;
+  width: min(145px, 32vw);
+  height: auto;
+  pointer-events: none;
+  z-index: 2;
+}
+.cobweb-tl { left: 0; }
+.cobweb-tr { right: 0; transform: scaleX(-1); }
+
+.flash-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: radial-gradient(circle, #ffd6ec 0%, #ff1483 45%, #040207 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.flash-layer.boom {
+  opacity: 0.94;
+}
+
+/* ========== HUD ========== */
+.hud {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-20px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 20;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.hud.active {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.hud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(14, 7, 22, 0.9);
+  border: 1px dashed rgba(255, 20, 131, 0.58);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  color: var(--pink-soft);
+  box-shadow: 0 0 22px rgba(255, 20, 131, 0.22);
+  white-space: nowrap;
+}
+
+.hud-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pink);
+  box-shadow: 0 0 10px var(--pink);
+  animation: pulseDot 1.2s ease-in-out infinite;
+}
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.7); opacity: 0.4; }
+}
+
+/* ========== ANA SAHNE ========== */
+.stage {
+  position: relative;
+  z-index: 5;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 58px 14px 34px;
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.stage.leaving {
+  opacity: 0;
+  transform: scale(0.95);
+  pointer-events: none;
+}
+
+.stage-inner {
+  width: 100%;
+  max-width: 620px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.whisper {
+  min-height: 26px;
+  padding-inline: 16px;
+  font-size: 0.92rem;
+  font-style: italic;
+  color: var(--pink-soft);
+  text-shadow: 0 0 18px rgba(255, 20, 131, 0.65);
+  margin-bottom: 10px;
+  transition: opacity 0.25s ease;
+}
+
+/* ========== RİTÜEL ARENASI (KAZAN + ETRAFINDA KUTUSUZ ŞİŞELER) ========== */
+.ritual-arena {
+  position: relative;
+  width: min(560px, 100%);
+  min-height: 330px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+/* Kutusuz, dağınık konumlanmış 4 şişe */
+.floating-bottles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 12;
+}
+
+.bottle-float {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  background: none;
+  border: none;
+  padding: 4px;
+  transition: opacity 0.35s ease;
+}
+
+/* 4 farklı köşede organik yerleşim + süzülme animasyonu */
+.bottle-float.pos-tl { left: 2%;  top: 4%;    animation: bobA 3.6s ease-in-out infinite; }
+.bottle-float.pos-tr { right: 2%; top: 8%;    animation: bobB 4.1s ease-in-out infinite; }
+.bottle-float.pos-bl { left: 4%;  bottom: 2%; animation: bobB 3.8s ease-in-out 0.4s infinite; }
+.bottle-float.pos-br { right: 4%; bottom: 4%; animation: bobA 4.3s ease-in-out 0.7s infinite; }
+
+@keyframes bobA {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50%      { transform: translateY(-9px) rotate(4deg); }
+}
+@keyframes bobB {
+  0%, 100% { transform: translateY(0) rotate(4deg); }
+  50%      { transform: translateY(-10px) rotate(-4deg); }
+}
+
+.bottle-float:hover:not(.used):not(.dragging) .bottle-svg {
+  transform: scale(1.12);
+  filter: drop-shadow(0 0 18px rgba(255, 20, 131, 0.85));
+}
+
+.bottle-float.dragging,
+.bottle-float.pouring {
+  animation: none !important;
+  cursor: grabbing;
+  z-index: 50;
+}
+.bottle-float.dragging .bottle-tag,
+.bottle-float.pouring .bottle-tag {
+  opacity: 0;
+}
+
+.bottle-float.used {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.4);
+}
+
+.bottle-svg {
+  width: 60px;
+  height: 74px;
+  filter: drop-shadow(0 0 14px rgba(255, 20, 131, 0.55));
+  pointer-events: none;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.bottle-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--pink-soft);
+  text-shadow: 0 2px 10px #000, 0 0 12px rgba(255, 20, 131, 0.7);
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+/* ========== KAZAN MERKEZİ ========== */
+.cauldron-area {
+  position: relative;
+  width: 280px;
+  height: 255px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cauldron-neon {
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 20, 131, 0.42) 0%, rgba(168, 85, 247, 0.18) 46%, transparent 74%);
+  filter: blur(24px);
+  animation: neonBreath 3.2s ease-in-out infinite;
+  transition: transform 0.35s ease;
+}
+@keyframes neonBreath {
+  0%, 100% { transform: scale(0.95); opacity: 0.82; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+
+.cauldron-svg {
+  position: relative;
+  z-index: 4;
+  width: 262px;
+  height: auto;
+  filter: drop-shadow(0 20px 36px rgba(0, 0, 0, 0.96));
+  transform-origin: 50% 85%;
+  animation: potIdle 3.8s ease-in-out infinite;
+}
+@keyframes potIdle {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-5px) rotate(0.5deg); }
+}
+
+.cauldron-area.gulp .cauldron-svg {
+  animation: potGulp 0.62s cubic-bezier(0.25, 1.25, 0.5, 1);
+}
+@keyframes potGulp {
+  0%   { transform: scale(1, 1); }
+  22%  { transform: scale(1.12, 0.88); }
+  48%  { transform: scale(0.92, 1.11) translateY(-6px); }
+  74%  { transform: scale(1.04, 0.97); }
+  100% { transform: scale(1, 1); }
+}
+
+.cauldron-area.hot .cauldron-svg {
+  animation: potShake 0.16s ease-in-out infinite;
+}
+@keyframes potShake {
+  0%, 100% { transform: translateX(-2px) rotate(-1.5deg) scale(1.03); }
+  50%      { transform: translateX(2px) rotate(1.5deg) scale(1.05); }
+}
+
+#eye-left-open, #eye-right-open {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.09s ease;
+}
+.cauldron-area.blink #eye-left-open,
+.cauldron-area.blink #eye-right-open {
+  transform: scaleY(0.08);
+}
+
+/* Sıvı Dökme Akışı */
+.pour-stream {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 72px;
+  height: 112px;
+  z-index: 8;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+.pour-stream.active { opacity: 1; }
+#pour-path, #pour-core {
+  stroke-dasharray: 120;
+  stroke-dashoffset: 120;
+  transition: stroke-dashoffset 0.35s ease;
+}
+.pour-stream.active #pour-path,
+.pour-stream.active #pour-core {
+  stroke-dashoffset: 0;
+}
+
+/* Buhar & Baloncuklar */
+.steam-box {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 155px;
+  height: 92px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.bub {
+  position: absolute;
+  bottom: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ffe3f2, var(--pink));
+  box-shadow: 0 0 12px rgba(255, 20, 131, 0.9);
+  opacity: 0;
+  animation: bubRise 2.1s ease-in infinite;
+}
+.bub.b1 { left: 26%; width: 10px; height: 10px; animation-delay: 0s; }
+.bub.b2 { left: 48%; width: 13px; height: 13px; animation-delay: 0.7s; }
+.bub.b3 { left: 66%; width: 8px;  height: 8px;  animation-delay: 1.3s; }
+.bub.b4 { left: 38%; width: 7px;  height: 7px;  animation-delay: 1.7s; }
+
+@keyframes bubRise {
+  0%   { transform: translateY(0) scale(0.35); opacity: 0; }
+  25%  { opacity: 0.92; }
+  85%  { opacity: 0.6; }
+  100% { transform: translateY(-56px) scale(1.2); opacity: 0; }
+}
+
+.spark {
+  position: absolute;
+  bottom: 20px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ffd6ec;
+  box-shadow: 0 0 10px #ff1483;
+  opacity: 0;
+  animation: sparkRise 2.6s ease-out infinite;
+}
+.spark.sp1 { left: 32%; animation-delay: 0.4s; }
+.spark.sp2 { left: 56%; animation-delay: 1.2s; }
+.spark.sp3 { left: 70%; animation-delay: 2.0s; }
+@keyframes sparkRise {
+  0%   { transform: translateY(0) scale(0.5); opacity: 0; }
+  30%  { opacity: 1; }
+  100% { transform: translateY(-78px) translateX(12px) scale(0); opacity: 0; }
+}
+
+/* ========== PHASE 2: PÜRÜZSÜZ 3D DAİRE KARIŞTIRMA ========== */
+.stir-pad {
+  position: absolute;
+  inset: -40px;
+  z-index: 15;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 72px;
+  touch-action: none;
+  cursor: grab;
+}
+.stir-pad:active { cursor: grabbing; }
+
+.stir-ring-svg {
+  width: 230px;
+  height: 106px;
+  pointer-events: none;
+  filter: drop-shadow(0 0 12px rgba(255, 20, 131, 0.75));
+}
+
+.stir-percent {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #fff;
+  text-shadow: 0 0 16px var(--pink);
+  pointer-events: none;
+}
+
+.ladle-svg {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 56px;
+  height: 118px;
+  transform-origin: 50% 88%;
+  transform: translate(-50%, 0) rotate(0deg);
+  z-index: 7;
+  pointer-events: none;
+  filter: drop-shadow(0 0 16px rgba(255, 20, 131, 0.75));
+  will-change: transform;
+}
+
+/* ========== PHASE 3: BÜYÜ RÜNÜ ÇİZİMİ ========== */
+.rune-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  background: rgba(4, 2, 7, 0.86);
+  backdrop-filter: blur(5px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  animation: fadeIn 0.4s ease;
+}
+
+.rune-counter {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #fff;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px dashed rgba(255, 20, 131, 0.6);
+  background: rgba(255, 20, 131, 0.12);
+  text-shadow: 0 0 12px var(--pink);
+}
+
+#rune-canvas {
+  width: min(340px, 88vw);
+  height: min(340px, 88vw);
+  border-radius: 26px;
+  border: 1.5px dashed rgba(255, 20, 131, 0.5);
+  background: radial-gradient(circle, rgba(255, 20, 131, 0.13) 0%, rgba(10, 4, 16, 0.94) 72%);
+  box-shadow: 0 0 46px rgba(255, 20, 131, 0.25);
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.rune-hint {
+  font-size: 0.88rem;
+  color: var(--pink-soft);
+  text-shadow: 0 0 12px rgba(255, 20, 131, 0.6);
+}
+
+/* ========== PHASE 0: GİRİŞ ========== */
+.title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2.1rem, 7vw, 2.9rem);
+  font-weight: 700;
+  font-style: italic;
+  background: linear-gradient(120deg, #fff 12%, #ff7bc2 55%, #c084fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin-bottom: 22px;
+}
+
+.neon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  padding: 15px 42px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 133, 200, 0.72);
+  background: linear-gradient(135deg, #ff1483 0%, #b8156e 55%, #6d28d9 100%);
+  color: #fff;
+  font-family: inherit;
+  font-size: 1.06rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  box-shadow: 0 0 32px rgba(255, 20, 131, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.neon-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 0 46px rgba(255, 20, 131, 0.8);
+}
+.neon-btn:active { transform: scale(0.96); }
+
+.btn-bat {
+  width: 24px;
+  height: 14px;
+  animation: batBob 1.4s ease-in-out infinite;
+}
+@keyframes batBob {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-2px) scale(1.12); }
+}
+
+.stir-guide {
+  margin-top: 8px;
+  animation: fadeIn 0.45s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.tray-guide {
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+.tray-guide strong { color: var(--pink-soft); }
+
+/* ========== PHASE 4: TABUT-ZARF & MEKTUP ========== */
+.final-stage {
+  position: relative;
+  z-index: 12;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 58px 16px 56px;
+}
+
+.sealed-coffin, .opened-coffin {
+  width: 100%;
+  max-width: 560px;
+  animation: riseCoffin 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.sealed-coffin {
+  transition: opacity 0.42s ease, transform 0.42s ease;
+}
+.sealed-coffin.cracking {
+  opacity: 0;
+  transform: scale(1.05) translateY(-10px);
+  pointer-events: none;
+}
+@keyframes riseCoffin {
+  from { opacity: 0; transform: translateY(34px) scale(0.94); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.coffin-shell {
+  padding: 2.5px;
+  background: linear-gradient(155deg, #ff1483 0%, #6d28d9 52%, #ff7bc2 100%);
+  clip-path: polygon(10% 0%, 90% 0%, 100% 13%, 94% 100%, 6% 100%, 0% 13%);
+  box-shadow: 0 28px 80px rgba(255, 20, 131, 0.28);
+}
+
+.coffin-inner-closed, .coffin-inner-open {
+  background: radial-gradient(circle at 50% 0%, rgba(255, 20, 131, 0.16), #0b0611 45%, #050308 100%);
+  clip-path: polygon(10% 0%, 90% 0%, 100% 13%, 94% 100%, 6% 100%, 0% 13%);
+  text-align: center;
+}
+
+.coffin-inner-closed {
+  padding: 58px 28px 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.seal-eyebrow { font-size: 0.72rem; letter-spacing: 0.25em; color: var(--pink-soft); }
+.seal-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(2rem, 6.5vw, 2.7rem); font-style: italic; color: #fff; }
+.seal-sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 18px; }
+
+.wax-seal-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transition: transform 0.22s ease;
+}
+.wax-seal-btn:hover { transform: scale(1.07); }
+.wax-seal-btn:active { transform: scale(0.94); }
+
+.wax-svg {
+  width: 112px;
+  height: 112px;
+  overflow: visible;
+  filter: drop-shadow(0 0 24px rgba(255, 20, 131, 0.72));
+  animation: waxPulse 2s ease-in-out infinite;
+}
+.wax-half {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease;
+}
+.wax-crack-line {
+  stroke-dasharray: 120;
+  stroke-dashoffset: 120;
+  opacity: 0;
+  filter: drop-shadow(0 0 8px #ffffff) drop-shadow(0 0 14px #ff1483);
+  transition: stroke-dashoffset 0.18s ease-out, opacity 0.16s ease;
+}
+.wax-seal-btn.cracking .wax-svg {
+  animation: waxShake 0.2s ease-in-out;
+  filter: drop-shadow(0 0 36px #ff1483);
+}
+.wax-seal-btn.cracking .wax-crack-line {
+  opacity: 1;
+  stroke-dashoffset: 0;
+}
+.wax-seal-btn.split .wax-crack-line {
+  opacity: 0;
+}
+.wax-seal-btn.split .wax-half-left {
+  transform: translate(-36px, 24px) rotate(-26deg) scale(0.86);
+  opacity: 0;
+}
+.wax-seal-btn.split .wax-half-right {
+  transform: translate(36px, 24px) rotate(26deg) scale(0.86);
+  opacity: 0;
+}
+.wax-seal-btn.split .seal-cta {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+@keyframes waxShake {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(-3px, 1px) scale(1.06); }
+  50% { transform: translate(3px, -1px) scale(1.08); }
+  75% { transform: translate(-2px, 1px) scale(1.05); }
+}
+@keyframes waxPulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.06); }
+}
+
+.seal-cta { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.22em; color: var(--pink-soft); }
+
+.coffin-inner-open {
+  padding: clamp(38px, 7vw, 58px) clamp(24px, 6vw, 50px) clamp(36px, 6vw, 50px);
+}
+
+.crest-svg { width: 120px; height: 30px; margin-bottom: 8px; }
+.letter-tag { font-size: 0.7rem; letter-spacing: 0.22em; color: var(--muted); margin-bottom: 8px; }
+
+.letter-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2.2rem, 7vw, 3.1rem);
+  font-weight: 700;
+  font-style: italic;
+  background: linear-gradient(120deg, #fff 14%, #ff7bc2 58%, #c084fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 22px;
+}
+
+.letter-body {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-size: clamp(0.96rem, 2.5vw, 1.05rem);
+  line-height: 1.85;
+  color: var(--text);
+  border-top: 1px dashed rgba(255, 123, 194, 0.36);
+  border-bottom: 1px dashed rgba(255, 123, 194, 0.36);
+  padding: 24px 0;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.letter-body em { color: var(--pink-soft); font-style: italic; }
+.letter-body strong { color: #fff; font-weight: 700; }
+
+.letter-sign {
+  text-align: right;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.48rem;
+  font-style: italic;
+  color: var(--pink-soft);
+}
+
+.reveal-p {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: pIn 0.7s ease forwards;
+  animation-delay: var(--d, 0s);
+}
+@keyframes pIn { to { opacity: 1; transform: translateY(0); } }
+
+.replay-btn {
+  margin-top: 24px;
+  padding: 11px 24px;
+  border-radius: 999px;
+  border: 1px dashed rgba(255, 123, 194, 0.55);
+  background: rgba(255, 20, 131, 0.12);
+  color: var(--pink-soft);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.2s ease;
+}
+.replay-btn:hover { background: rgba(255, 20, 131, 0.24); transform: translateY(-2px); }
+
+.burst-dot {
+  position: fixed;
+  pointer-events: none;
+  z-index: 55;
+  border-radius: 50%;
+  animation: dotFly 0.95s ease-out forwards;
+}
+@keyframes dotFly {
+  0%   { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by))) scale(0.1); opacity: 0; }
+}
+
+.sound-btn {
+  position: fixed;
+  right: 14px;
+  top: 12px;
+  z-index: 45;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 77, 166, 0.55);
+  background: rgba(14, 7, 22, 0.9);
+  color: var(--pink-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(255, 20, 131, 0.25);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.sound-btn:hover {
+  transform: scale(1.06);
+  border-color: var(--pink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bottle-float,
+  .cauldron-svg,
+  .cauldron-neon,
+  .bub,
+  .spark,
+  .btn-bat,
+  .wax-svg,
+  .hud-dot {
+    animation: none !important;
+  }
+  .reveal-p {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}
+
+/* Mobil dikey ekranda 4 kutusuz şişe kazanın üst & alt köşelerinde rahatça nefes alır */
+@media (max-width: 540px) {
+  .ritual-arena {
+    min-height: 430px;
+  }
+  .bottle-float.pos-tl { left: 4%;  top: 0; }
+  .bottle-float.pos-tr { right: 4%; top: 0; }
+  .bottle-float.pos-bl { left: 4%;  bottom: 0; }
+  .bottle-float.pos-br { right: 4%; bottom: 0; }
+  .bottle-svg { width: 52px; height: 64px; }
+  .cauldron-svg { width: 235px; }
+  .coffin-shell, .coffin-inner-closed, .coffin-inner-open {
+    clip-path: polygon(6% 0%, 94% 0%, 100% 8%, 96% 100%, 4% 100%, 0% 8%);
+  }
+}
